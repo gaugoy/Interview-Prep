@@ -43,6 +43,9 @@ SECTIONS = [
     ("🦜", "LangChain & LangGraph", "LangChain LangGraph/README.md", ["LangChain LangGraph"], "LangChain LangGraph",
      "GenAI: LCEL, prompts, structured output, memory, RAG, tools & agents, LangGraph, checkpointing & HITL, multi-agent, LangSmith, production, system design",
      "🤖 GenAI, project-tied answers"),
+    ("⚡", "FastAPI", "FastAPI/README.md", ["FastAPI"], "FastAPI",
+     "Pydantic, dependency injection, async, SQLAlchemy & Alembic, auth/JWT/OAuth2, middleware, testing, WebSockets & SSE, deployment, LLM serving, Django vs FastAPI",
+     "🔁 Django comparisons in every topic"),
 ]
 STACK_LABEL = {s[4]: s[1] for s in SECTIONS}
 STACK_LABEL["Django ORM"] = "Django ORM — Deep"
