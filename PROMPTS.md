@@ -13,6 +13,8 @@
 | **Python** | [`04_python.md`](./prompts/04_python.md) | `Python/` | `Python/Question_Bank.md`, `Python/README.md` | ✅ (06–08 pending theory review) |
 | **React** | [`05_react.md`](./prompts/05_react.md) | `React/` | `React/00_INDEX.md` | ⬜ restructure pending |
 | **LangChain** / **LangGraph** | [`06_langchain.md`](./prompts/06_langchain.md) | `LangChain LangGraph/` | `LangChain LangGraph/Question_Bank.md`, `LangChain LangGraph/README.md` | 🟡 (06 RAG enriched; rest queued) |
+| **FastAPI** | [`07_fastapi.md`](./prompts/07_fastapi.md) | `FastAPI/` | `FastAPI/Question_Bank.md`, `FastAPI/README.md` | 🟡 first draft, 213 Q |
+| **LinkedIn** | [`08_linkedin.md`](./prompts/08_linkedin.md) | `LinkedIn Questions/` | `LinkedIn Questions/Question_Bank.md`, `LinkedIn Questions/README.md` | 🟡 RAG (33 Q) + ML System Design (16 Q) synced; daily sync from the LinkedIn sheet |
 
 **Shared references:** [`prompts/candidate_profile.md`](./prompts/candidate_profile.md) (who I am — single source) ·
 [`AGENT_INDEX.md`](./AGENT_INDEX.md) (what exists: counts, progress queues) ·

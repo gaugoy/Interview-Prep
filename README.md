@@ -3,9 +3,9 @@
 # 🎯 Interview Prep — Backend & Full-Stack Question Bank
 
 **A personal, continuously-updated interview knowledge base for Senior Backend / Full-Stack engineers —
-Python · Django · Django ORM · DRF · React · LangChain · LangGraph — with theory-first answers you can say out loud.**
+Python · Django · Django ORM · DRF · FastAPI · React · LangChain · LangGraph — with theory-first answers you can say out loud.**
 
-![Questions](https://img.shields.io/badge/questions-2188-blue?style=for-the-badge)
+![Questions](https://img.shields.io/badge/questions-2450-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12--3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django&logoColor=white)
 ![DRF](https://img.shields.io/badge/DRF-3.15+-A30000?style=for-the-badge&logo=django&logoColor=white)
@@ -47,13 +47,15 @@ Everything is plain Markdown: readable on GitHub, searchable, version-controlled
 | 🌱 | [**Django (compact)**](./django/index.md) | Core Django, ORM and DRF essentials — the most-asked set | 56 | ⭐ Frequency-ranked |
 | ⚛️ | [**React & Web**](./React/00_INDEX.md) | React fundamentals, hooks, state, performance, architecture, testing, web fundamentals, JavaScript | 156 | 🚧 Restructure planned |
 | 🦜 | [**LangChain & LangGraph**](./LangChain%20LangGraph/README.md) | GenAI: LCEL, prompts, structured output, memory, RAG, tools & agents, LangGraph, checkpointing & HITL, multi-agent, LangSmith, production, system design | 220 | 🤖 GenAI, project-tied answers |
+| ⚡ | [**FastAPI**](./FastAPI/README.md) | Pydantic, dependency injection, async, SQLAlchemy & Alembic, auth/JWT/OAuth2, middleware, testing, WebSockets & SSE, deployment, LLM serving, Django vs FastAPI | 213 | 🔁 Django comparisons in every topic |
+| 💼 | [**LinkedIn Interview Questions**](./LinkedIn%20Questions/README.md) | Questions people report from real interviews on LinkedIn, synced daily from a tracking sheet, one file per topic tab (RAG first) | 49 | 🏢 Tagged by company, cross-referenced to the master sets |
 | 🎯 | **Company guides** | Focused crash plans & theory sheets (e.g. `Fractal_AI_*.md`) | — | Targeted prep |
 
-> 📊 **2188 questions** in total · per-file counts and difficulty mix: [`index/INDEX.md`](./index/INDEX.md)
+> 📊 **2450 questions** in total · per-file counts and difficulty mix: [`index/INDEX.md`](./index/INDEX.md)
 <!-- AUTO:CONTENTS:END -->
 
 <!-- AUTO:GLANCE:START -->
-🟢 **340** easy · 🟡 **832** medium · 🔴 **312** hard · ⚪ 704 untagged · ⭐ **1** asked in my interviews
+🟢 **404** easy · 🟡 **951** medium · 🔴 **391** hard · ⚪ 704 untagged · ⭐ **1** asked in my interviews
 <!-- AUTO:GLANCE:END -->
 
 ---
