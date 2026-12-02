@@ -36,6 +36,7 @@ STACKS: dict[str, dict] = {
     "React":            {"prompt": "prompts/05_react.md",        "anchors": False, "answer": False, "code": "off",   "bank": None,                          "status": "draft"},
     "LangChain LangGraph": {"prompt": "prompts/06_langchain.md", "anchors": True,  "answer": True,  "code": "error", "bank": "LangChain LangGraph/Question_Bank.md", "status": "draft"},
     "FastAPI":          {"prompt": "prompts/07_fastapi.md",      "anchors": True,  "answer": True,  "code": "error", "bank": "FastAPI/Question_Bank.md",    "status": "draft"},
+    "LinkedIn Questions": {"prompt": "prompts/08_linkedin.md",  "anchors": True,  "answer": True,  "code": "error", "bank": "LinkedIn Questions/Question_Bank.md", "status": "draft"},
 }
 #: files reviewed to the stack's standard even though the stack default is "draft"
 REVIEWED_FILES = {"Django ORM/06_Query_Optimization.md", "LangChain LangGraph/06_RAG.md"}
