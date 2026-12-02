@@ -445,6 +445,9 @@
           <h2>Question index</h2>
           <input class="qindex-filter" id="qindex-filter" type="search" placeholder="Filter this file…" aria-label="Filter questions in this file" />
           <span class="count" id="qindex-count"></span>
+          <span class="spacer"></span>
+          <button class="btn small" type="button" data-expand-all title="Open every question">⊞ Expand all</button>
+          <button class="btn small" type="button" data-collapse-all title="Close every question">⊟ Collapse all</button>
         </div>
         <div id="qindex-list">${renderIndexGroups(f, notesAfter)}</div>
       </section>`;
@@ -463,10 +466,16 @@
     main.innerHTML = html;
 
     // Render markdown into the placeholders.
+    // Question and note cards start collapsed and render on first open.
     if (intro) renderMarkdown($("[data-intro]", main), intro, f);
-    f.questions.forEach((q, i) => renderMarkdown($(`[data-md-q="${i}"]`, main), q.markdown, f));
-    f.notes.forEach((n, i) => renderMarkdown($(`[data-md-note="${i}"]`, main), n.markdown, f));
-    if (isDoc) assignDocHeadingIds($('[data-md-q="0"]', main), f.toc);
+    if (isDoc) {
+      const body = $('[data-md-q="0"]', main);
+      if (body) {
+        renderMarkdown(body, f.questions[0].markdown, f);
+        body.dataset.rendered = "1";
+        assignDocHeadingIds(body, f.toc);
+      }
+    }
 
     updateFilePage();
     requestAnimationFrame(() => scrollToAnchor(anchor));
@@ -482,7 +491,8 @@
     f.questions.forEach((q, i) => {
       push(q.section, `<li data-qid="${esc(q.id)}" data-title="${esc(q.title.toLowerCase())}">
         <a href="${fileHref(f.topic, f.name, q.anchor)}">
-          <span class="tick" aria-hidden="true">✓</span>
+          <span class="tick" role="checkbox" tabindex="0" aria-checked="false" data-tick="${esc(q.id)}"
+                title="Mark as covered" aria-label="Mark question ${q.index} as covered">✓</span>
           <span class="qnum">${q.index}.</span>
           <span class="qtitle">${inlineTitle(q.title)}</span>
           ${stars(q.difficulty)}
@@ -504,17 +514,42 @@
       .join("");
   }
 
+  const chevron = () =>
+    `<button class="qchev" type="button" data-toggle aria-expanded="false" title="Expand / collapse" aria-label="Expand or collapse">▸</button>`;
+
+  /** Render a card's markdown the first time it is opened (long files stay fast). */
+  function ensureRendered(card) {
+    const body = $(".qcard-body", card);
+    const f = state.current;
+    if (!body || body.dataset.rendered || !f) return;
+    if (body.dataset.mdQ !== undefined) renderMarkdown(body, f.questions[+body.dataset.mdQ].markdown, f);
+    else if (body.dataset.mdNote !== undefined) renderMarkdown(body, f.notes[+body.dataset.mdNote].markdown, f);
+    body.dataset.rendered = "1";
+  }
+
+  function setCollapsed(card, collapsed) {
+    if (!card || !$(".qchev", card)) return; // documents have no toggle
+    if (!collapsed) ensureRendered(card);
+    card.classList.toggle("collapsed", collapsed);
+    $(".qchev", card).setAttribute("aria-expanded", String(!collapsed));
+  }
+
+  function setAllCollapsed(collapsed) {
+    for (const card of $$("#qlist .qcard", main)) setCollapsed(card, collapsed);
+  }
+
   function questionCard(q, f, i) {
     const isDoc = f.format === "document";
     return `
-      <article class="card qcard" id="${esc(q.anchor)}" data-qid="${esc(q.id)}">
+      <article class="card qcard ${isDoc ? "" : "collapsed"}" id="${esc(q.anchor)}" data-qid="${esc(q.id)}">
         <header class="qcard-head">
+          ${isDoc ? "" : chevron()}
           <label class="check" title="${isDoc ? "Mark document as read" : "Mark as covered"}">
             <input type="checkbox" data-check="${esc(q.id)}"
                    aria-label="${isDoc ? "Mark document as read" : `Mark question ${q.index} as covered`}" />
             <span class="box" aria-hidden="true">✓</span>
           </label>
-          <div class="qcard-title">
+          <div class="qcard-title" ${isDoc ? "" : "data-toggle"}>
             <h2>${inlineTitle(isDoc ? "Full document" : q.title)}</h2>
             <div class="qcard-meta">
               ${isDoc ? "<span>Tick when you've read it</span>" : `<span>Q${q.index}</span>${stars(q.difficulty)}`}
@@ -537,9 +572,10 @@
   function noteCard(n) {
     const i = state.current ? state.current.notes.indexOf(n) : 0;
     return `
-      <article class="card qcard note-card" id="${esc(n.anchor)}">
+      <article class="card qcard note-card collapsed" id="${esc(n.anchor)}">
         <header class="qcard-head">
-          <div class="qcard-title"><h2>📎 ${inlineTitle(n.title)}</h2>
+          ${chevron()}
+          <div class="qcard-title" data-toggle><h2>📎 ${inlineTitle(n.title)}</h2>
             <div class="qcard-meta"><span>Extra notes from this file · not counted for coverage</span></div></div>
         </header>
         <div class="qcard-body" data-md-note="${i}"></div>
@@ -573,7 +609,11 @@
 
     for (const box of $$("[data-check]", main)) box.checked = Coverage.has(box.dataset.check);
     for (const card of $$(".qcard[data-qid]", main)) card.classList.toggle("covered", Coverage.has(card.dataset.qid));
-    for (const li of $$("#qindex-list li[data-qid]", main)) li.classList.toggle("covered", Coverage.has(li.dataset.qid));
+    for (const li of $$("#qindex-list li[data-qid]", main)) {
+      const on = Coverage.has(li.dataset.qid);
+      li.classList.toggle("covered", on);
+      $("[data-tick]", li)?.setAttribute("aria-checked", String(on));
+    }
 
     const bar = $("#file-progress", main);
     bar.classList.toggle("done", p >= 100);
@@ -593,6 +633,7 @@
     }
     const el = document.getElementById(anchor);
     if (!el) return;
+    setCollapsed(el.closest(".qcard.collapsed"), false);
     el.scrollIntoView({ block: "start" });
     el.classList.add("flash");
     setTimeout(() => el.classList.remove("flash"), 1400);
@@ -601,11 +642,48 @@
   // Delegated events on the main pane.
   main.addEventListener("change", (e) => {
     const box = e.target.closest("[data-check]");
-    if (box) Coverage.set(box.dataset.check, box.checked);
+    if (!box) return;
+    Coverage.set(box.dataset.check, box.checked);
+    const card = box.closest(".qcard");
+    if (box.checked && card && !card.classList.contains("collapsed")) {
+      setCollapsed(card, true); // read it, ticked it -> fold it away
+      if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+    }
+  });
+
+  function toggleIndexTick(tick) {
+    Coverage.set(tick.dataset.tick, !Coverage.has(tick.dataset.tick));
+  }
+  main.addEventListener("keydown", (e) => {
+    const tick = e.target.closest?.("[data-tick]");
+    if (tick && (e.key === " " || e.key === "Enter")) {
+      e.preventDefault();
+      toggleIndexTick(tick);
+    }
   });
 
   main.addEventListener("click", (e) => {
     const t = e.target;
+    const tick = t.closest("[data-tick]");
+    if (tick) {
+      e.preventDefault(); // tick in the index without jumping to the question
+      toggleIndexTick(tick);
+      return;
+    }
+    const toggle = t.closest("[data-toggle]");
+    if (toggle && !t.closest("a, .check")) {
+      const card = toggle.closest(".qcard");
+      setCollapsed(card, !card.classList.contains("collapsed"));
+      return;
+    }
+    if (t.closest("[data-expand-all]")) return setAllCollapsed(false);
+    if (t.closest("[data-collapse-all]")) return setAllCollapsed(true);
+    const idx = t.closest("#qindex-list a");
+    if (idx && idx.getAttribute("href") === location.hash) {
+      e.preventDefault(); // same hash -> no hashchange; open + scroll ourselves
+      scrollToAnchor(parseRoute().anchor);
+      return;
+    }
     if (t.closest("#file-done-btn") && state.current) {
       const ids = state.current.questions.map((q) => q.id);
       const all = Coverage.count(ids) === ids.length;

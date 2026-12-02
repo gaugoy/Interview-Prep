@@ -226,6 +226,25 @@ button { font: inherit; color: inherit; }
 .qcard-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 12.5px; color: var(--text-faint); }
 .qcard-actions { display: flex; gap: 4px; flex-shrink: 0; }
 .qcard-body { padding: 6px 22px 18px; overflow-x: auto; }
+/* Collapsible cards: closed by default, open on click / index jump */
+.qcard.collapsed { margin-bottom: 10px; }
+.qcard.collapsed .qcard-head { border-bottom: 0; padding-bottom: 14px; }
+.qcard.collapsed .qcard-body { display: none; }
+.qcard.collapsed .qcard-title h2 { font-size: 16px; }
+.qcard-title[data-toggle] { cursor: pointer; user-select: none; }
+.qcard-title[data-toggle]:hover h2 { color: var(--accent); }
+.qchev {
+  flex-shrink: 0; width: 26px; height: 26px; margin-top: 1px; border: 0; border-radius: 7px;
+  background: var(--bg-sunken); color: var(--text-dim); font-size: 15px; line-height: 1; cursor: pointer;
+  transform: rotate(90deg); transition: transform .15s var(--ease), background .15s;
+}
+.qchev:hover { background: var(--bg-sunken); color: var(--text); }
+.qchev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qcard.collapsed .qchev { transform: rotate(0deg); }
+.qindex .tick[data-tick] { cursor: pointer; }
+.qindex .tick[data-tick]:hover { border-color: var(--good); color: var(--good); }
+.qindex li.covered .tick[data-tick]:hover { color: #fff; filter: brightness(1.1); }
+.qindex .tick[data-tick]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .note-card { border-style: dashed; }
 .note-card .qcard-head { background: var(--bg-sunken); border-radius: var(--radius) var(--radius) 0 0; }
 

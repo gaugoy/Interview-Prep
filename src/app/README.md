@@ -23,6 +23,8 @@ You can also run `./run.sh`, which does the same thing.
   - **Document**: everything else is shown as one page with a heading table of contents. A document counts as 1 item for coverage.
   - Odd or unreadable files fall back to the document view. They never crash the app.
 - **Stable ids**: `<topic>.<file>.<sha1(title)[:8]>`. The `Q<n>.` prefix and stars are ignored, so inserting or reordering questions keeps the existing ids. Editing a question's **title** gives it a new id, so its tick is lost.
+- **Collapsed by default.** Every question (and 📎 note) opens as a one-line card; click its title or ▸ to open it, ⊞ / ⊟ in the index header to expand or collapse all. Jumping from the index or a link opens that question. Ticking an open question folds it away. Answers render only when first opened, so long files stay fast. Document-format pages stay open.
+- **Tick from the index.** The boxes in the question index are live: tick there or on the card, and both stay in sync (with the progress bar and sidebar %).
 - **Coverage** is stored only in your browser's `localStorage` (key `prep.coverage.v1`). Use **Export / Import** on the dashboard to move it between browsers.
 
 ## API
