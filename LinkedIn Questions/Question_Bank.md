@@ -37,3 +37,21 @@ Every question in this folder, one line each, with the company where it was aske
 31. (Medium) [What document chunking strategies exist, and how do you choose one for a given use case?](./04_RAG.md#q31) — **Cognizant India**
 32. (Hard) [A RAG application's performance has dropped over time. How would you troubleshoot it?](./04_RAG.md#q32) — **PwC**
 33. (Medium) [If retrieval is correct but the LLM still hallucinates, what would you investigate?](./04_RAG.md#q33) — Interview (company not named)
+
+## [ML System Design](./06_ML_System_Design.md) — 16 Q
+1. (Hard) [Design a recommender system.](./06_ML_System_Design.md#q1) — **LinkedIn**
+2. (Medium) [How would you design a retrieval-based system for handling employee records?](./06_ML_System_Design.md#q2) — **LinkedIn**
+3. (Hard) [Design an enterprise chatbot that answers questions from complex PDFs with tables, images, scanned pages and charts.](./06_ML_System_Design.md#q3) — General
+4. (Hard) [Design a newsfeed system.](./06_ML_System_Design.md#q4) — **LinkedIn**
+5. (Hard) [Design a real-time intrusion-detection pipeline.](./06_ML_System_Design.md#q5) — **LinkedIn**
+6. (Hard) [Design a distributed A/B testing framework.](./06_ML_System_Design.md#q6) — **LinkedIn**
+7. (Medium) [How would you design a resume-matching and ranking system?](./06_ML_System_Design.md#q7) — **EY**
+8. (Hard) [Design an image-generation system (e.g. a Ghibli-style image generator), covering prompt ingestion, model selection, GPU inference, cost control and abuse prevention.](./06_ML_System_Design.md#q8) — **Microsoft**
+9. (Hard) [Design a real-time serving path where an LLM call and a recommendation model both feed a single response within a tight latency budget. What would you cache and what would you never cache?](./06_ML_System_Design.md#q9) — **Netflix**
+10. (Medium) [In a low-latency, high-throughput AI system, what breaks first at 10x traffic?](./06_ML_System_Design.md#q10) — General
+11. (Medium) [Cloud vs on-device inference: how do you weigh the privacy, latency and power trade-offs?](./06_ML_System_Design.md#q11) — **Qualcomm**
+12. (Hard) [Design a demand-forecasting system for dark stores.](./06_ML_System_Design.md#q12) — **Amazon**
+13. (Hard) [Design a real-time fraud detection system that handles thousands of transactions per second.](./06_ML_System_Design.md#q13) — **JPMorgan Chase**
+14. (Medium) [Design an AI-powered financial research assistant using RAG.](./06_ML_System_Design.md#q14) — **JPMorgan Chase**
+15. (Hard) [Design a cashback system for Swiggy.](./06_ML_System_Design.md#q15) — **Swiggy**
+16. (Medium) [Draw and explain an end-to-end ML pipeline, including its components and data flow.](./06_ML_System_Design.md#q16) — **Bain & Company**

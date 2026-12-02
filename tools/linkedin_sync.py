@@ -3,8 +3,8 @@
 
 The sheet (one tab per topic) is read by the agent through the Google Sheets
 connector and saved as JSON rows: [[question, date_added, source], ...]. A header
-row is ignored. This script compares each row's question text with the titles and
-"Also asked as" lines already in the tab's file and prints only the new rows, with
+row is ignored. This script compares each row's question text with the titles, "Also asked as"
+and "Skipped" lines already in the tab's file and prints only the new rows, with
 the source cleaned of personal names (we record companies, never people).
 
 Usage:
@@ -38,7 +38,7 @@ TAB_FILES = {
 }
 
 TITLE_RE = re.compile(r"^## Q\d+\.\s*(?:\((?:Easy|Medium|Hard)\)\s*)?(.+?)\s*$", re.M)
-ALSO_RE = re.compile(r"Also asked as:\*\*\s*\"(.+?)\"", re.M)
+ALSO_RE = re.compile(r"(?:Also asked as|Skipped):\*\*\s*\"(.+?)\"", re.M)   # variants + deliberately skipped rows
 PERSON_RE = re.compile(r"\s*\((?:post|question)[^)]*\)|\s*LinkedIn post by .+$|\bpost by [^)]+", re.I)
 
 

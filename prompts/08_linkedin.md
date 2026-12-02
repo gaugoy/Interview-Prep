@@ -8,7 +8,7 @@ Inherits [`00_shared_rules.md`](./00_shared_rules.md).
 | **Index to read first** | `LinkedIn Questions/Question_Bank.md` · `LinkedIn Questions/README.md` (tab → file table, by-company table) |
 | **Source** | Google Sheet "ML Interview Question Bank (LinkedIn)", id `1XVhlsqMpy4VhskY-jMBGBFAtaQY8Pz-s9Tny3qI-Ltg`. Columns: Question · Date Added · Source. A separate cloud agent fills it every morning. **Read only — never write to the sheet.** |
 | **Reference answer** | [`04_RAG.md`](../LinkedIn%20Questions/04_RAG.md) — copy its shape and depth |
-| **Scope** | Only RAG is active. Start another tab only when I ask. |
+| **Scope** | Active tabs: **RAG** (`04_RAG.md`) and **ML System Design** (`06_ML_System_Design.md`). Start another tab only when I ask. |
 
 ## Tab → file
 
@@ -51,13 +51,19 @@ Same frame as [`06_langchain.md`](./06_langchain.md): **Answer** (3–6 sentence
    `> 🔁 **Also asked as:** "<sheet text verbatim>" (<Company or General>, <date>)` — as a second line in the existing blockquote, after a `>` spacer line. If it brings a new company, add the company to the By-company table.
 3. **Related but different angle** → new question, and link the related one (`[RAG · Q4](#q4)`) instead of repeating its content.
 4. **Already in a master set** → still write the full answer here, add the Master ref.
+5. **Specialist / rarely asked for my profile** (e.g. GPU cluster sizing, face recognition, on-device OCR) → don't write a full answer. Add a line to the file's "Skipped for now" list:
+   `- ⏭️ **Skipped:** "<sheet text verbatim>" — <Company> · <date>. **If asked anyway:** <3–4 sentence answer>`. The sync script treats it as covered.
+
+## System design answer frame (`06_ML_System_Design.md`)
+
+Every design question uses the same blocks, in this order: **Answer:** (say this first) → **1. Clarify** → **2. Requirements and numbers** (back-of-envelope) → **3. High-level design** (ASCII flowchart in a ```` ```text ```` block) → **4. Blocks you need** (table: block · job · choice) → **5. Low-level design** (schema, features/labels, model, API, one worked formula) → **6. Metrics** (offline · online · system) → **7. Trade-offs and follow-ups** → **Gotcha**. Non-design questions (trade-off or "what breaks" questions) use Answer + table + flowchart. Keep the language simple and speakable; the toolkit in Part 0 is shared and is not repeated per question.
 
 ## Daily sync (manual run or the scheduled agent)
 
-1. Read the active tab(s) with the Google Sheets connector: `get_values` on `RAG!A1:C1000`. Save rows as JSON `[[question, date, source], ...]` in the scratchpad.
+1. Read each active tab with the Google Sheets connector: `get_values` on `RAG!A1:C1000` and `'ML System Design'!A1:C1000`. Save rows as JSON `[[question, date, source], ...]` in the scratchpad.
 2. `python3 tools/linkedin_sync.py --tab RAG --rows <rows.json>` → prints only rows not yet in the file (exact match on titles and "Also asked as" lines).
 3. For each new row: decide rule 2/3 above (check `04_RAG.md` TOC + `python3 tools/find.py <words>` for master refs), then append or record the variant.
 4. Update in the same run: the file TOC, `Question_Bank.md` (regenerate the section), `README.md` (count, "synced to" date, By-company table), and the `_Last updated_` line in `AGENT_INDEX.md`.
-5. Validate: `python3 tools/validate.py --file "LinkedIn Questions/04_RAG.md"` → 0 errors, then `python3 tools/build_index.py`.
+5. Validate: `python3 tools/validate.py --file "LinkedIn Questions/<file>.md"` → 0 errors, then `python3 tools/build_index.py`.
 6. No new rows → change nothing and say so.
-7. Git (scheduled run only): commit `docs(linkedin): sync RAG questions <date>` on branch `linkedin/daily-sync`, push, and open or update one PR. Never push to `main`.
+7. Git (scheduled run only): commit `docs(linkedin): sync <tab> questions <date>` on branch `linkedin/daily-sync`, push, and open or update one PR. Never push to `main`.
